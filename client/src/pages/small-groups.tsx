@@ -40,8 +40,10 @@ function FadeInSection({ children, className = "", delay = 0 }: { children: Reac
   );
 }
 
-const expectations = [
-  "Groups meet for 6-8 week sessions.",
+// Default "What to Expect" bullets \u2014 staff can override the whole list in
+// Admin > Page Content (one bullet per line). The "6-8 week sessions" line
+// was removed Nov 2026 at Shanna's request (groups have grown past it).
+const defaultExpectations = [
   "Gatherings are held in homes or at various locations locally.",
   "Groups share in a time of devotion, reflection, teaching and discipling, share meals and participate in local outreach activities \u2014 Together.",
 ];
@@ -54,7 +56,13 @@ export default function SmallGroups() {
     cta_description: "Take the next step and connect with a small group near you.",
     cta_button_text: "Join a Small Group",
     cta_button_url: "/join-small-group",
+    expect_heading: "What to Expect",
+    expect_items: "",
   });
+  // Bullets come from Page Content when set (one per line), else the defaults
+  const expectations = c.expect_items?.trim()
+    ? c.expect_items.split("\n").map((s: string) => s.trim()).filter(Boolean)
+    : defaultExpectations;
   // The join button destination is editable in Admin > Page Content, so staff
   // can point it at a sign up (e.g. /signups/fall-groups) without a code change.
   const joinUrl = c.cta_button_url || "/join-small-group";
@@ -110,7 +118,7 @@ export default function SmallGroups() {
             style={{ fontFamily: "Montserrat, sans-serif" }}
             data-testid="text-groups-expect"
           >
-            What to Expect
+            {c.expect_heading}
           </h2>
           <div className="space-y-4">
             {expectations.map((item, index) => (

@@ -2216,6 +2216,8 @@ const pageConfigs: PageConfig[] = [
     fields: [
       { key: "hero_title", label: "Hero Title", type: "input", placeholder: "City Small Groups" },
       { key: "intro_text", label: "Intro Text", type: "textarea", placeholder: "Small group gatherings exist as a way for people to engage in community and develop a closer relationship with Jesus." },
+      { key: "expect_heading", label: "What to Expect - Heading", type: "input", placeholder: "What to Expect" },
+      { key: "expect_items", label: "What to Expect - Bullet Points (one per line; leave blank for the standard list)", type: "textarea", placeholder: "Gatherings are held in homes or at various locations locally.\nGroups share in a time of devotion, reflection, teaching and discipling, share meals and participate in local outreach activities — Together." },
       { key: "cta_heading", label: "Bottom Section - Heading", type: "input", placeholder: "Find Your Group" },
       { key: "cta_description", label: "Bottom Section - Description", type: "textarea", placeholder: "Take the next step and connect with a small group near you." },
       { key: "cta_button_text", label: "Join Button - Text", type: "input", placeholder: "Join a Small Group" },
