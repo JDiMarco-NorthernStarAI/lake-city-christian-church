@@ -9,6 +9,14 @@ import { sql } from "drizzle-orm";
 // columns added after launch are created here idempotently on every boot.
 async function ensureSchema() {
   await db.execute(sql`ALTER TABLE city_groups ADD COLUMN IF NOT EXISTS leader_email text`);
+  // One-time data fix (Nov 2026): Gingerbread Bash was entered as Sun Dec 6;
+  // the event is Sat Dec 5, same 5-7 PM time. The WHERE clause only matches
+  // the wrong value, so this is a no-op once applied or if staff edit the date.
+  await db.execute(sql`
+    UPDATE signup_events
+    SET event_date = '2026-12-05 22:00:00', event_end_date = '2026-12-06 00:00:00'
+    WHERE slug = 'gingerbread-bash' AND event_date = '2026-12-06 22:00:00'
+  `);
 }
 
 async function seedRolePermissions() {
