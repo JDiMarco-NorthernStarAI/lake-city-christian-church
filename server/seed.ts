@@ -9,14 +9,6 @@ import { sql } from "drizzle-orm";
 // columns added after launch are created here idempotently on every boot.
 async function ensureSchema() {
   await db.execute(sql`ALTER TABLE city_groups ADD COLUMN IF NOT EXISTS leader_email text`);
-  // One-time data fix (Nov 2026): Gingerbread Bash was entered as Sun Dec 6;
-  // the event is Sat Dec 5, same 5-7 PM time. The WHERE clause only matches
-  // the wrong value, so this is a no-op once applied or if staff edit the date.
-  await db.execute(sql`
-    UPDATE signup_events
-    SET event_date = '2026-12-05 22:00:00', event_end_date = '2026-12-06 00:00:00'
-    WHERE slug = 'gingerbread-bash' AND event_date = '2026-12-06 22:00:00'
-  `);
 }
 
 async function seedRolePermissions() {
@@ -502,7 +494,11 @@ export async function seedDatabase() {
     const adminAccounts = [
       { email: "jdimarco@northernstarai.com", name: "Jason DiMarco", roles: ["super_admin", "admin", "member"] },
       { email: "trevor@lakecitycc.com", name: "Trevor Littleton", roles: ["super_admin", "admin", "member"] },
-      { email: "shanna@lakecitycc.com", name: "Shanna Littleton", roles: ["super_admin", "admin", "member"] },
+      // Shanna uses her thekln.org email day-to-day (Dec 2026, confirmed by her);
+      // seeding it here makes both email login and Sign-in-with-Google work,
+      // since Google links accounts by email. If a plain member account already
+      // exists under this email, the update path below adds the admin roles.
+      { email: "shanna@thekln.org", name: "Shanna Littleton", roles: ["super_admin", "admin", "member"] },
     ];
 
     const defaultPassword = await bcrypt.hash("LakeCity2024", 10);
