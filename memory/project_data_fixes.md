@@ -18,8 +18,8 @@ wrong value so it no-ops after first run and can never clobber later staff edits
 Verify afterward against the live public API (curl) or the page itself.
 
 **Example (applied 2026-11):** Gingerbread Bash sign-up date Sun Dec 6 → Sat
-Dec 5 (commit 0d1bdcc). That guard is now dead code and can be deleted from
-seed.ts on any future commit.
+Dec 5 (commit 0d1bdcc). The guard was removed again in b600cf8 after it applied —
+that add-then-delete pair is the full lifecycle of the pattern.
 
 Related: [[AWS infrastructure references]] has the RDS endpoint; see also
 feedback_seed_data.md (never auto-recreate admin content in seed.ts — guarded

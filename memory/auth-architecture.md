@@ -31,7 +31,7 @@ Admin dashboard uses `useAuth()` context's `logout()` method which clears JWT to
 |-------|------|-------|
 | jdimarco@northernstarai.com | Jason DiMarco | super_admin, admin, member |
 | trevor@lakecitycc.com | Trevor Littleton | super_admin, admin, member |
-| shanna@lakecitycc.com | Shanna Littleton | super_admin, admin, member |
+| shanna@thekln.org | Shanna Littleton | super_admin, admin, member |
 
 Default password: [REDACTED - see password manager]
 
@@ -42,17 +42,20 @@ Default password: [REDACTED - see password manager]
 - City group selection during registration: checkboxes for active groups + "Other" with text input
 - Auto-links existing city group signup form submissions by matching email
 
-## Shanna's login (Dec 2026)
+## Shanna's login (Dec 2026) — RESOLVED
 
-Shanna's admin login is **shanna@lakecitycc.com** (seeded), but she uses
-**shanna@thekln.org** day-to-day and tried logging in with it — the site says
-it doesn't recognize her email. That's the whole issue, not a bug. Jason texted
-her offering to switch her to the thekln.org email (seed it with admin roles so
-email login AND Sign-in-with-Google both work — Google links by email).
-**Pending her answer.** If she says yes: add shanna@thekln.org to the
-adminAccounts list in server/seed.ts. Careful: if she already clicked Google
-sign-in with thekln.org, a plain member account may exist under that email —
-the seed's update path must add roles to it, not assume it's new.
+Shanna couldn't log in because her seeded admin email was shanna@lakecitycc.com
+while she uses **shanna@thekln.org** day-to-day. She OK'd switching, so commit
+b600cf8 (deployed 2026-12-05) replaced the lakecitycc.com entry with
+shanna@thekln.org in the seed.ts adminAccounts list. Server log confirmed
+"Created admin account: shanna@thekln.org" — no prior member account existed
+under that email. Email login (default password) and Sign-in-with-Google
+(links by email) both work for her now.
+
+Leftover: the old **shanna@lakecitycc.com account still exists in the DB with
+super_admin roles** (no longer re-seeded, password frozen at the default).
+Jason was offered a guarded one-time update to strip its roles; not done unless
+he asks.
 
 ## Key Gotchas
 

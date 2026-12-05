@@ -68,4 +68,4 @@ See [admin-ux-audit.md](admin-ux-audit.md) — full audit findings, confirmed bu
 - [Never auto-recreate admin content in seed.ts](feedback_seed_data.md) — cleanupData() runs every deploy; no "ensure X exists" blocks
 - [AWS infrastructure references](reference_aws.md) — RDS endpoint, ECR, ECS cluster/service names, region
 - [One-off data fixes via ensureSchema](project_data_fixes.md) — RDS blocked from Jason's machine; fix live data with a guarded one-time UPDATE in seed.ts (Gingerbread Bash guard now removable)
-- Shanna login issue (Dec 2026): her admin email is shanna@lakecitycc.com, she tries shanna@thekln.org — see auth-architecture.md, pending her OK to switch
+- Shanna login (Dec 2026, RESOLVED): her admin account is now shanna@thekln.org (commit b600cf8) — see auth-architecture.md; old shanna@lakecitycc.com account still in DB with admin roles
