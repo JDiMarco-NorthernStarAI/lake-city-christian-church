@@ -67,3 +67,5 @@ See [admin-ux-audit.md](admin-ux-audit.md) — full audit findings, confirmed bu
 - [Image paths need getImageSrc](feedback_image_paths.md) — Public pages must use getImageSrc() for /objects/ prefix
 - [Never auto-recreate admin content in seed.ts](feedback_seed_data.md) — cleanupData() runs every deploy; no "ensure X exists" blocks
 - [AWS infrastructure references](reference_aws.md) — RDS endpoint, ECR, ECS cluster/service names, region
+- [One-off data fixes via ensureSchema](project_data_fixes.md) — RDS blocked from Jason's machine; fix live data with a guarded one-time UPDATE in seed.ts (Gingerbread Bash guard now removable)
+- Shanna login issue (Dec 2026): her admin email is shanna@lakecitycc.com, she tries shanna@thekln.org — see auth-architecture.md, pending her OK to switch

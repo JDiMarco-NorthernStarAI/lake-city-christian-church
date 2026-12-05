@@ -42,6 +42,18 @@ Default password: [REDACTED - see password manager]
 - City group selection during registration: checkboxes for active groups + "Other" with text input
 - Auto-links existing city group signup form submissions by matching email
 
+## Shanna's login (Dec 2026)
+
+Shanna's admin login is **shanna@lakecitycc.com** (seeded), but she uses
+**shanna@thekln.org** day-to-day and tried logging in with it — the site says
+it doesn't recognize her email. That's the whole issue, not a bug. Jason texted
+her offering to switch her to the thekln.org email (seed it with admin roles so
+email login AND Sign-in-with-Google both work — Google links by email).
+**Pending her answer.** If she says yes: add shanna@thekln.org to the
+adminAccounts list in server/seed.ts. Careful: if she already clicked Google
+sign-in with thekln.org, a plain member account may exist under that email —
+the seed's update path must add roles to it, not assume it's new.
+
 ## Key Gotchas
 
 - **Session table**: Must be created in `start.sh` before app starts
